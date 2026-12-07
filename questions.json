@@ -1,0 +1,20 @@
+{
+  "target_model": {
+    "type": "choice",
+    "instructions": "Route this prompt to the single model best suited to answer it: match the task type and difficulty to each model's stated strengths. Models that train on your data are not in this list.",
+    "criteria": {
+      "deepseek-v4.1-flash": "daily coding, debugging, log triage; images, 1M ctx",
+      "glm-5.3-flash": "steady general work, email and summaries",
+      "mimo-v2.6-flash": "quick simple code edits, minimal output tokens",
+      "hy4-flash": "precise instructions and tool use; 1M ctx",
+      "hy3": "systems, C++ and Rust internals",
+      "hy4": "repo-level coding, agentic SWE, proofs; 1M ctx",
+      "qwen3.7-plus": "translation, multilingual QA, visual reasoning",
+      "glm-5.3": "long-horizon agents, architecture, planning",
+      "deepseek-v4-pro": "hardest reasoning, security review",
+      "minimax-m3": "frontier agentic coding, 1M multimodal",
+      "minimax-m3.1-flash": "fast front-end one-pass, ticket automation",
+      "qwen3.8-flash": "fast Qwen coder, 1M context"
+    }
+  }
+}

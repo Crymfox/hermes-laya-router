@@ -1,0 +1,64 @@
+name: laya-router
+version: 0.1.0
+description: Route every Hermes LLM call to the model chosen by a local Laya fine-tune (System One choice over OpenCode Go).
+author: Crymfox
+homepage: https://github.com/Crymfox/laya
+capabilities: []
+requires_env: []
+config_schema:
+  laya_url:
+    type: str
+    default: "http://127.0.0.1:8000"
+    description: Laya server base URL (no trailing slash)
+  laya_model:
+    type: str
+    default: "router"
+    description: Checkpoint name served by Laya
+  questions_file:
+    type: str
+    default: ""
+    description: "Optional absolute path to questions.json: empty = file bundled with the plugin"
+  state_max_chars:
+    type: int
+    default: 4000
+    description: Max characters of projected conversation state sent to Laya
+  timeout_s:
+    type: float
+    default: 5.0
+    description: HTTP timeout for the Laya decision call (first call after a serve recreate lazy-loads the checkpoint)
+  confidence_gate:
+    type: float
+    default: 0.0
+    description: "Below this confidence: keep the session primary model (0: off)"
+  sticky:
+    type: bool
+    default: true
+    description: "Route once per turn; keep one model per session, switching only past the cache-cost gate"
+  switch_free_tokens:
+    type: int
+    default: 8000
+    description: "Below this estimated context size a model switch is always allowed"
+  switch_max_cost_usd:
+    type: float
+    default: 0.50
+    description: "Secondary dollar ceiling on a switch's one-time uncached context re-read"
+  switch_max_burn:
+    type: float
+    default: 0.002
+    description: "Primary allowance gate: allow a switch when the re-read costs at most this fraction of the target model's monthly cap (0.002 = 0.2%). Dollars under-price low-cap premium models — a $0.086 re-read into a $15-cap flagship is 0.57% of its month"
+  expensive_conf_gate:
+    type: float
+    default: 0.85
+    description: "Confidence a costlier switch needs when the router repeated the same pick on the previous turn"
+  costs_file:
+    type: str
+    default: ""
+    description: "Optional absolute path to model-costs.json; empty = file bundled with the plugin"
+  dry_run:
+    type: bool
+    default: false
+    description: Log Laya decisions without rewriting requests
+  log:
+    type: bool
+    default: true
+    description: Print decision lines to stderr (journalctl)
