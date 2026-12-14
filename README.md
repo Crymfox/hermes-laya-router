@@ -1,12 +1,13 @@
 # laya-router
 
-> **Companion repos** (fill in the URLs after creating them):
-> - training project: `laya-router-training` — the dataset generator, drift/burn
->   checkers, retrain workflow, and the canonical `questions.json` / `model-costs.json`
+> **Companion repos**
+> - [laya-router-training](https://github.com/Crymfox/laya-router-training) — the dataset
+>   generator, drift/burn checkers, retrain workflow, and the canonical `questions.json` /
+>   `model-costs.json`
 > - [Laya](https://github.com/NandhaKishorM/laya) — the decision engine itself
 >   (`laya-train`, `laya-serve`, the eval harness)
 
-Hermes Agent plugin: on each **turn's first provider LLM call** (main turn, subagent session start), ask a local [Laya](https://github.com/CrymfoxLabs/laya) fine-tune which OpenCode Go model should answer, keep that model for the whole session unless a switch clears the cache-cost gate, and rewrite the outgoing request's `model` field.
+Hermes Agent plugin: on each **turn's first provider LLM call** (main turn, subagent session start), ask a local [Laya](https://github.com/NandhaKishorM/laya) fine-tune which OpenCode Go model should answer, keep that model for the whole session unless a switch clears the cache-cost gate, and rewrite the outgoing request's `model` field.
 
 - **Decides:** `POST {laya_url}/v1/systemone` with the bundled `questions.json` (the fine-tune's own choice question) — once per turn; tool-loop follow-ups reuse the turn's route with no decision call.
 - **Sticky session:** provider prompt caches are keyed per model, so a mid-session switch re-reads the whole context at full input price. A switch to a different model is allowed only when it clears the gate in order: context under `switch_free_tokens` → always; a compaction reset (context shrank ≥40%) → always; the one-time re-read is allowance-cheap — at most `switch_max_burn` of the target's monthly cap (0.2%) and ≤ `switch_max_cost_usd` in dollars → yes; costlier switches need the router to repeat the same pick on consecutive turns **and** confidence ≥ `expensive_conf_gate`. Otherwise the session keeps its model.
@@ -29,7 +30,7 @@ Hermes Agent plugin: on each **turn's first provider LLM call** (main turn, suba
 
 ```bash
 # clone straight into the plugins directory (the target name matters)
-git clone https://github.com/<ACCOUNT>/hermes-laya-router ~/.hermes/plugins/laya-router
+git clone https://github.com/Crymfox/hermes-laya-router ~/.hermes/plugins/laya-router
 
 hermes plugins enable laya-router
 hermes plugins doctor laya-router
