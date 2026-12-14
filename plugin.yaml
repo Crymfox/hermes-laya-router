@@ -1,9 +1,12 @@
 name: laya-router
-version: 0.1.0
+version: 0.3.1
 description: Route every Hermes LLM call to the model chosen by a local Laya fine-tune (System One choice over OpenCode Go).
 author: Crymfox
 homepage: https://github.com/Crymfox/laya
 capabilities: []
+provides_hooks:
+  - post_api_request
+  - post_auxiliary_call
 requires_env: []
 config_schema:
   laya_url:
@@ -54,6 +57,34 @@ config_schema:
     type: str
     default: ""
     description: "Optional absolute path to model-costs.json; empty = file bundled with the plugin"
+  substitute_expensive:
+    type: bool
+    default: true
+    description: "When the router's pick is cost-vetoed at the current context, route to the highest-probability runner-up whose re-read is allowance-cheap (same decision response, no extra Laya call); a persistent confident pick still wins"
+  meter_allowance:
+    type: bool
+    default: true
+    description: "Meter every provider response (post_api_request / post_auxiliary_call observers): OpenCode allowance + cache token counters, accumulated per session and model"
+  meter_file:
+    type: str
+    default: ""
+    description: "Absolute path for the allowance meter JSON; empty = ~/.hermes/laya-allowance.json"
+  meter_debug:
+    type: bool
+    default: false
+    description: "One-shot dump of the first metered payload's fields (settles which usage fields this Hermes build exposes)"
+  decision_log:
+    type: bool
+    default: true
+    description: "Append every routed decision (state, pick, target, conf, ctx) to the decisions file — the evidence base for a future retrain"
+  decision_log_file:
+    type: str
+    default: ""
+    description: "Absolute path for the decision log; empty = ~/.hermes/laya-decisions.jsonl"
+  session_id_per_model:
+    type: bool
+    default: false
+    description: "EXPERIMENT: append ::<model> to the request's existing x-opencode-session value, giving each model its own relay affinity per conversation (a return to a recently-used model may hit its warm prefix cache). Off restores the documented one-id-per-conversation contract"
   dry_run:
     type: bool
     default: false

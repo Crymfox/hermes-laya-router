@@ -3,192 +3,210 @@
  "models": {
   "beam-contributor": {
    "input": 0,
+   "output": 0,
    "cache_read": 0,
    "cap": null,
    "training": true
   },
   "claude-haiku-5-5": {
    "input": 0.1,
+   "output": 0.5,
    "cache_read": 0.01,
    "cap": 15,
    "training": false
   },
   "deepseek-v4-pro": {
    "input": 0.66,
+   "output": 1.98,
    "cache_read": 0.022,
    "cap": 15,
    "training": false
   },
   "deepseek-v4.1-flash": {
    "input": 0.15,
+   "output": 0.6,
    "cache_read": 0.003,
    "cap": 100,
    "training": false
   },
   "gemini-4-argon": {
    "input": 4,
+   "output": 20,
    "cache_read": 0.2,
    "cap": 15,
    "training": false
   },
   "glm-5.3": {
    "input": 1.4,
+   "output": 4.4,
    "cache_read": 0.26,
    "cap": 200,
    "training": false
   },
   "glm-5.3-flash": {
    "input": 0.15,
+   "output": 0.5,
    "cache_read": 0.03,
    "cap": 60,
    "training": false
   },
   "glm-5.4": {
    "input": 1.4,
+   "output": 4.4,
    "cache_read": 0.26,
    "cap": 15,
    "training": false
   },
   "gpt-5.6-luna": {
    "input": 0.2,
+   "output": 1.2,
    "cache_read": 0.02,
    "cap": 15,
    "training": false
   },
   "gpt-6-luna": {
    "input": 0.1,
+   "output": 0.5,
    "cache_read": 0.01,
    "cap": 15,
    "training": false
   },
   "grok-4.7": {
    "input": 2,
+   "output": 6,
    "cache_read": 0.5,
    "cap": 15,
    "training": false
   },
-  "hy3": {
-   "input": 0.14,
-   "cache_read": 0.035,
-   "cap": 60,
-   "training": false
-  },
   "hy4": {
    "input": 0.834,
+   "output": 2.501,
    "cache_read": 0.042,
    "cap": 60,
    "training": false
   },
   "hy4-flash": {
    "input": 0.07,
+   "output": 0.281,
    "cache_read": 0.003,
    "cap": 100,
    "training": false
   },
-  "hy4-preview": {
-   "input": 0.834,
-   "cache_read": 0.042,
-   "cap": 30,
-   "training": false
-  },
   "iceman-contributor-free": {
    "input": 0,
+   "output": 0,
    "cache_read": 0,
    "cap": null,
    "training": true
   },
   "kimi-k3": {
    "input": 3,
+   "output": 15,
    "cache_read": 0.3,
    "cap": 15,
    "training": false
   },
   "kimi-k3.1-pro": {
    "input": 2,
+   "output": 10,
    "cache_read": 0.2,
    "cap": 60,
    "training": false
   },
   "longcat-2.5": {
    "input": 0.3,
+   "output": 1.2,
    "cache_read": 0.006,
    "cap": 60,
    "training": false
   },
   "mimo-v2.6-flash": {
    "input": 0.14,
+   "output": 0.28,
    "cache_read": 0.0028,
    "cap": 60,
    "training": false
   },
   "mimo-v2.6-pro": {
    "input": 0.435,
+   "output": 0.87,
    "cache_read": 0.003625,
    "cap": 15,
    "training": false
   },
   "minimax-m3": {
    "input": 0.3,
+   "output": 1.2,
    "cache_read": 0.06,
    "cap": 60,
    "training": false
   },
   "minimax-m3.1-flash": {
    "input": 0.15,
+   "output": 0.6,
    "cache_read": 0.015,
    "cap": 20,
    "training": false
   },
   "minimax-m4": {
    "input": 0.8,
+   "output": 3.1,
    "cache_read": 0.05,
    "cap": 15,
    "training": false
   },
   "muse-spark-1.2-contributor": {
    "input": 0.1,
+   "output": 0.2,
    "cache_read": 0.002,
    "cap": 60,
    "training": true
   },
   "muse-spark-1.3-contributor": {
    "input": 0.1,
+   "output": 0.2,
    "cache_read": 0.002,
    "cap": 60,
    "training": true
   },
   "qwen3.7-plus": {
    "input": 0.4,
+   "output": 1.6,
    "cache_read": 0.04,
    "cap": 60,
    "training": false
   },
   "qwen3.8-flash": {
    "input": 0.15,
+   "output": 0.47,
    "cache_read": 0.016,
    "cap": 30,
    "training": false
   },
   "qwen3.8-max": {
    "input": 2,
+   "output": 6,
    "cache_read": 0.25,
    "cap": 15,
    "training": false
   },
   "qwen4-max": {
    "input": 1.5,
+   "output": 4.5,
    "cache_read": 0.075,
    "cap": 15,
    "training": false
   },
   "step-5": {
    "input": 1,
+   "output": 2.7,
    "cache_read": 0.1,
-   "cap": 15,
+   "cap": 60,
    "training": false
   },
   "subq-savant-1.4-free": {
    "input": 0,
+   "output": 0,
    "cache_read": 0,
    "cap": null,
    "training": false
